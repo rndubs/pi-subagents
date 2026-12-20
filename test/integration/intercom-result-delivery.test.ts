@@ -202,7 +202,6 @@ describe("intercom result delivery cutover", { skip: !available ? "executor not 
 			inheritSkills: false,
 			outputMode: "inline",
 			maxSubagentDepth: 2,
-			share: false,
 			...overrides,
 		}, null, 2), "utf-8");
 	}
@@ -678,9 +677,9 @@ describe("intercom result delivery cutover", { skip: !available ? "executor not 
 			const { executor } = makeExecutor({ agents: [makeAgent("gpt-pro", { runner: { type: "external-job", provider: "surf-oracle", options: { tier: "pro" } } })] });
 			const resume = (key: string, options: Record<string, unknown>) => executor.execute(key, { action: "resume", id: sourceRunId, message, ...options }, new AbortController().signal, undefined, makeMinimalCtx(tempDir));
 
-			const refused = await resume("resume-external-job-skill", { skill: ["git"], share: true, usageBudget: { tokens: { hard: 1000 } } });
+			const refused = await resume("resume-external-job-skill", { skill: ["git"], usageBudget: { tokens: { hard: 1000 } } });
 			assert.equal(refused.isError, true);
-			assert.equal(refused.content[0]?.text, "An external-job follow-up does not take options.usageBudget, options.skill, options.share: its provider runs it, not a Pi child, and reports no usage to limit. Omit them.");
+			assert.equal(refused.content[0]?.text, "An external-job follow-up does not take options.usageBudget, options.skill: its provider runs it, not a Pi child, and reports no usage to limit. Omit them.");
 			assert.equal(fs.existsSync(path.join(ASYNC_DIR, runId)), false, "nothing launched");
 
 			const started = await resume("resume-external-job-artifacts", { artifacts: false });

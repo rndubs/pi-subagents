@@ -114,7 +114,7 @@ Pi records each tool definition and prompt section a session declares, and decla
 { "disabledFeatures": ["watchdog", "panes", "preflight", "lane-metadata", "gates"] }
 ```
 
-Removes feature groups you do not use. A listed feature's tools are not registered, and its fields are refused with an error naming this setting. The check covers the parent's tools, fanout children's tools, RPC, slash commands, prompt templates, scheduled launches, delegated launches, resumed runs whose saved launch enabled `share`, and workflow `runs.run`/`runs.all`/`runs.lanes` children, which are rejected before they launch. The nine tools' descriptions never change with this setting; only `workflow-scripts` removes a tool from them (`subagent_workflow`). RPC `ping` no longer mentions disabled features. Every `/subagents-guide` page starts with a notice: a topic lists what is disabled, and a section points to the `tool-reference` topic for that list. With `workflow-scripts` disabled, the notice also says to use `tasks` or `options.chain` on `subagent` instead. Nothing is disabled by default. An unknown or duplicate feature name fails config loading rather than silently re-enabling every feature.
+Removes feature groups you do not use. A listed feature's tools are not registered, and its fields are refused with an error naming this setting. The check covers the parent's tools, fanout children's tools, RPC, slash commands, prompt templates, scheduled launches, delegated launches, resumed runs, and workflow `runs.run`/`runs.all`/`runs.lanes` children, which are rejected before they launch. The nine tools' descriptions never change with this setting; only `workflow-scripts` removes a tool from them (`subagent_workflow`). RPC `ping` no longer mentions disabled features. Every `/subagents-guide` page starts with a notice: a topic lists what is disabled, and a section points to the `tool-reference` topic for that list. With `workflow-scripts` disabled, the notice also says to use `tasks` or `options.chain` on `subagent` instead. Nothing is disabled by default. An unknown or duplicate feature name fails config loading rather than silently re-enabling every feature.
 
 | Feature | Tools not registered | Fields refused |
 |---|---|---|
@@ -132,10 +132,9 @@ Removes feature groups you do not use. A listed feature's tools are not register
 | `control-overrides` | | `control` in `options` |
 | `extension-bindings` | | `extensionBindings` in `options` |
 | `external-machines` | | `machine` in `options` |
-| `session-sharing` | | `share` in `options` |
 | `workflow-scripts` | `subagent_workflow` | none; `subagent` then takes `tasks` and `options.chain` without a script (see below) |
 
-Disabling a per-call option removes only the per-call override. Configured defaults such as `toolBudget`, `usageBudget`, and `control` in this file still apply, the watchdog still follows its own settings, missions still attach automatically when [`missions`](#missions) enables them, and agents with a `machine` in their definition still run there. `share` is the exception: it has no configured default, so `session-sharing` removes the only path that uploads a session to a GitHub Gist. Operator screens that do not go through the subagent executor, such as `/subagents-admin`, are unchanged. Restart Pi after changing this setting. Disabled options and actions are rejected in every session.
+Disabling a per-call option removes only the per-call override. Configured defaults such as `toolBudget`, `usageBudget`, and `control` in this file still apply, the watchdog still follows its own settings, missions still attach automatically when [`missions`](#missions) enables them, and agents with a `machine` in their definition still run there. Operator screens that do not go through the subagent executor, such as `/subagents-admin`, are unchanged. Restart Pi after changing this setting. Disabled options and actions are rejected in every session.
 
 ### Chain and tasks without workflow scripts
 

@@ -756,7 +756,6 @@ export default function() {
 					ctx: { pi: { events: { emit: diagnostic.emit } }, cwd: tempDir, currentSessionId: "session-file-report" },
 					artifactConfig,
 					artifactsDir: path.join(tempDir, ".pi/subagents", "artifacts"),
-					shareEnabled: false,
 					maxSubagentDepth: 2,
 					output: outputPath,
 					outputMode,

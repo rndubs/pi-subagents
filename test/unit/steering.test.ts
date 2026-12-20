@@ -204,7 +204,6 @@ describe("steering lifecycle ledger", () => {
 			outputMode: "inline",
 			initialToolBudget: { hard: 7, block: ["read"] },
 			maxSubagentDepth: 2,
-			share: false,
 		});
 		assert.equal(recovered.model, "original/model");
 		assert.deepEqual(recovered.tools, ["read"]);
@@ -243,7 +242,6 @@ describe("steering lifecycle ledger", () => {
 			inheritSkills: false,
 			outputMode: "inline",
 			maxSubagentDepth: 2,
-			share: false,
 		});
 		assert.equal(recovered.thinking, "xhigh");
 		assert.equal(recovered.maxThinking, "low");

@@ -128,7 +128,6 @@ export default function() {
 			agents: [makeAgent("worker")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterTurns: 1, activeNoticeAfterMs: 999_999, activeNoticeAfterTokens: 999_999, failedToolAttemptsBeforeAttention: 3, notifyOn: ["active_long_running", "needs_attention"], notifyChannels: ["event", "async"] },
@@ -206,7 +205,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 					agents: [makeAgent("worker")],
 					ctx: { pi: { events: bus }, cwd: repo, currentSessionId: "session-1" },
 					artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-					shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2, acceptance: false,
+					sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2, acceptance: false,
 					...(allocatorFailure ? { worktreeProvider: "worktrunk" } : { worktreeProvider: "native", worktreeBaseDir: path.join(baseDir, "trees"), worktreeSetupHook: hook }),
 					...(mode === "deadline" ? { timeoutMs: 4_000 } : {}),
 				});
@@ -337,7 +336,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -366,7 +364,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -389,7 +386,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -420,7 +416,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 			});
@@ -456,7 +451,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -481,7 +475,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 			});
@@ -519,7 +512,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 			});
@@ -546,7 +538,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agent: "worker", task: "Return data", agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 				structuredOutputSchema: { type: "object", required: ["ok"], properties: { ok: { type: "boolean" } } },
 			});
 
@@ -586,7 +578,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agent: "worker", task: "Return data, then fail", agentConfig: makeAgent("worker"), acceptance: false,
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 				structuredOutputSchema: { type: "object", required: ["ok"], properties: { ok: { type: "boolean" } } },
 			});
 
@@ -623,7 +615,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agent: "worker", task: "Return data", agentConfig: makeAgent("worker"), acceptance: false,
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 				structuredOutputSchema: { type: "object", required: ["ok"], properties: { ok: { type: "boolean" } } },
 			});
 
@@ -652,7 +644,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 			});
@@ -681,7 +672,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 				acceptance: { level: "checked", criteria: ["Ship it"] },
@@ -712,7 +702,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agent: "worker", task: "Do work", agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+			sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 		});
 		await waitForMockPiCall(mockPi, 0, 10_000);
 		const scriptedFinal = path.join(mockPi.dir, "scripted-final.jsonl");
@@ -743,7 +733,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agent: "worker", task: "Do work", agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 			});
 			const payload = await readAsyncPayload(id);
 			assert.equal(payload.success, true, payload.results[0]?.error);
@@ -765,7 +755,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agent: "worker", task: "Do work", agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 			});
 			const payload = await readAsyncPayload(id);
 			assert.equal(payload.success, true, payload.results[0]?.error);
@@ -798,7 +788,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot,
 			maxSubagentDepth: 2,
 		});
@@ -837,7 +826,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			acceptance: { level: "attested", criteria: ["Finish cleanly"] },
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -882,7 +870,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -941,7 +928,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: repo, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				output: outputPath,
 				outputMode: "file-only",
@@ -1002,7 +988,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			output: outputPath,
 			outputMode: "file-only",
@@ -1056,7 +1041,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("oracle"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			output: outputPath,
 			outputMode: "file-only",
@@ -1113,7 +1097,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agents: [makeAgent("worker")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -1167,7 +1150,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agents: [makeAgent("partial", { output: outputPath, outputMode: "file-only" }), makeAgent("failure")],
 				ctx: { pi: { events: { emit() {} } }, cwd: repo, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 			});
 
@@ -1199,7 +1181,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agent: "worker", task: "Run commands", agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+			sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 			controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 100, failedToolAttemptsBeforeAttention: 3, notifyOn: ["needs_attention"], notifyChannels: ["event", "async"] },
 		});
 		const result = await readAsyncPayload(id);
@@ -1224,7 +1206,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agent: "worker", task: "Build then test", agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+			sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 			controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 500, failedToolAttemptsBeforeAttention: 3, notifyOn: ["needs_attention"], notifyChannels: ["event", "async"] },
 		});
 		await waitForAsyncState(id, (status) => status.steps?.[0]?.activityState === "needs_attention");
@@ -1248,7 +1230,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agent: "worker", task: "Build then test", agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+			sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 			controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 500, failedToolAttemptsBeforeAttention: 3, notifyOn: ["needs_attention"], notifyChannels: ["event", "async"] },
 		});
 		await waitForAsyncState(id, (status) => status.steps?.[0]?.activityState === "active_long_running");
@@ -1277,7 +1259,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agent: "worker", task: "Build", agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 				controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 500, failedToolAttemptsBeforeAttention: 3, notifyOn: ["needs_attention"], notifyChannels: ["event", "async"] },
 			});
 			try {
@@ -1318,7 +1300,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agent: "worker", task: "Build", agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 				controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 500, failedToolAttemptsBeforeAttention: 3, notifyOn: ["needs_attention"], notifyChannels: ["event", "async"] },
 			});
 			try {
@@ -1353,7 +1335,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 				agent: "worker", task: "Long work", agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 				...(timeoutMs !== undefined ? { timeoutMs } : {}),
 				controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 999_999, failedToolAttemptsBeforeAttention: 3, notifyOn: ["active_long_running", "needs_attention"], notifyChannels: ["event", "async"], checkInAfterMs: 500 },
 			});
@@ -1380,7 +1362,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agents,
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-123", interactive: true },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, maxSubagentDepth: 2,
+			maxSubagentDepth: 2,
 			controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 999_999, failedToolAttemptsBeforeAttention: 3, notifyOn: ["active_long_running", "needs_attention"], notifyChannels: ["event", "async"], checkInAfterMs: 500 },
 		});
 		await waitForAsyncState(id, (status) => status.state === "running" && status.steps?.[0]?.status === "running");
@@ -1412,7 +1394,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agents: [makeAgent("producer"), makeAgent("reviewer"), makeAgent("consumer", { defaultTimeoutMs: 60_000 })],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1", interactive: true },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, maxSubagentDepth: 2,
+			maxSubagentDepth: 2,
 			controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 999_999, failedToolAttemptsBeforeAttention: 3, notifyOn: ["active_long_running", "needs_attention"], notifyChannels: ["event", "async"], checkInAfterMs: 500 },
 		});
 		const result = await readAsyncPayload(id);
@@ -1440,7 +1422,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("scout"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			controlConfig: {
@@ -1508,7 +1489,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			controlConfig: {
@@ -1571,7 +1551,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			controlConfig: {
@@ -1629,7 +1608,7 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agent: "worker", task: "Run the command", agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+			sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 			controlConfig: { enabled: true, needsAttentionAfterMs: 999_999, activeNoticeAfterMs: 100, failedToolAttemptsBeforeAttention: 3, notifyOn: ["needs_attention"], notifyChannels: ["event", "async"] },
 		});
 		try {
@@ -1679,7 +1658,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			controlConfig: {
@@ -1780,7 +1758,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			controlConfig: {
@@ -1856,7 +1833,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			controlConfig: {
@@ -1909,7 +1885,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			toolBudget: { hard: 1, block: "*" },
@@ -1978,7 +1953,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				sessionRoot,
 				maxSubagentDepth: 2,
 			});
@@ -2029,7 +2003,6 @@ setTimeout(() => process.exit(90), 15000).unref();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot,
 			maxSubagentDepth: 2,
 		});
@@ -2394,27 +2367,23 @@ setInterval(() => {}, 1000);
 		}
 	});
 
-	it("resumes a background child with the skill, usage budget, artifacts and share settings the resume asks for", { timeout: 60_000, skip: !isAsyncAvailable() ? "jiti not available" : undefined }, async () => {
+	it("resumes a background child with the skill, usage budget and artifacts settings the resume asks for", { timeout: 60_000, skip: !isAsyncAvailable() ? "jiti not available" : undefined }, async () => {
 		writePackageSkill(tempDir, "resume-skill");
 		const executor = makeAsyncExecutor([makeAgent("plain")]);
 		const ctx = forkCtx("resume-options");
 		mockPi.onCall({ output: "first run" });
 		const sourceId = await launchAndFinish(executor, ctx, "plain");
-		// Written in, not launched, so no test run uploads a session.
-		const sourceDescriptor = recoveryDescriptorPath(ASYNC_DIR, sourceId);
-		fs.writeFileSync(sourceDescriptor, JSON.stringify({ ...readJson(sourceDescriptor), share: true }));
 		mockPi.onCall({ output: "resumed run" });
 		const resumed = await executor.execute("resume-options", {
 			action: "resume", id: sourceId, message: "Continue", acceptance: false,
-			skill: ["resume-skill"], usageBudget: { tokens: { hard: 1_000_000 } }, artifacts: false, share: false,
+			skill: ["resume-skill"], usageBudget: { tokens: { hard: 1_000_000 } }, artifacts: false,
 		}, new AbortController().signal, undefined, ctx) as { isError?: boolean; content: Array<{ text?: string }>; details: { asyncId?: string; usageBudget?: { exhausted?: boolean } } };
 		assert.equal(resumed.isError, undefined, resumed.content[0]?.text);
 		assert.equal(resumed.details.usageBudget?.exhausted, false);
 		const id = resumed.details.asyncId!;
 		assert.equal((await readAsyncPayload(id)).success, true);
 		assert.deepEqual((readJson(path.join(ASYNC_DIR, id, "status.json")) as AsyncStatusPayload).steps?.[0]?.skills, ["resume-skill"]);
-		const revived = readJson(recoveryDescriptorPath(ASYNC_DIR, id)) as { share?: boolean; artifactConfig?: { enabled?: boolean } };
-		assert.equal(revived.share, false);
+		const revived = readJson(recoveryDescriptorPath(ASYNC_DIR, id)) as { artifactConfig?: { enabled?: boolean } };
 		assert.equal(revived.artifactConfig?.enabled, false);
 
 		// A later resume that names no budget keeps the one the previous resume set, as the tool budget does.
@@ -2489,7 +2458,7 @@ setInterval(() => {}, 1000);
 		chain, agents,
 		ctx: { pi: { events: createEventBus() }, cwd: tempDir, currentSessionId: "session-1", runnerLaunchers },
 		artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-		shareEnabled: false, maxSubagentDepth: 2,
+		maxSubagentDepth: 2,
 	});
 
 	it("runs a chain whose agents share a launcher inside one wrapped runner", { timeout: 30_000, skip: !isAsyncAvailable() || process.platform === "win32" ? "requires jiti and a POSIX wrapper" : undefined }, async () => {

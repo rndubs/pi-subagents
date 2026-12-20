@@ -81,7 +81,7 @@ describe("each core tool", () => {
 		const refusals: Array<[string, Record<string, unknown>, RegExp]> = [
 			["subagent", { agent: "a", task: "t", tasks: [{ agent: "a", task: "t" }] }, /^Error: subagent: omit top-level agent and task when passing tasks\. Set agent and task inside each tasks entry\.$/],
 			["subagent", { agent: "a", task: "t", options: { view: "fleet" } }, /^Error: subagent: unknown options key 'view'\. Valid options: acceptance, /],
-			["subagent_resume", { id: "r1", options: { view: "fleet" } }, /^Error: subagent_resume: unknown options key 'view'\. Valid options: acceptance, agentContract, agentScope, artifacts, async, baseRef, context, control, fast, lane, machine, maxOutput, model, output, outputMode, outputSchema, share, skill, timeoutMs, toolBudget, usageBudget, worktree\.$/],
+			["subagent_resume", { id: "r1", options: { view: "fleet" } }, /^Error: subagent_resume: unknown options key 'view'\. Valid options: acceptance, agentContract, agentScope, artifacts, async, baseRef, context, control, fast, lane, machine, maxOutput, model, output, outputMode, outputSchema, skill, timeoutMs, toolBudget, usageBudget, worktree\.$/],
 			["subagent_workflow", { script: "return 1;", file: "a.js" }, /^Error: subagent_workflow: pass one of script, file or name\.$/],
 			["subagent_status", { view: "debug" }, /^Error: subagent_status: view "debug" needs id\.$/],
 			["subagent_stop", { ids: ["r1", "r2"], childId: "c" }, /^Error: subagent_stop: drain and childId take a single id\.$/],

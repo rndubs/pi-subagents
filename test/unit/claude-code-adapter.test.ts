@@ -220,7 +220,7 @@ describe("Claude Code adapter", () => {
 		fs.mkdirSync(asyncDir);
 		// A stop requested before the runner starts ends the run before the placed launch, so no ssh runs.
 		requestAsyncStop(asyncDir);
-		await runSubagent({ id: "placed", steps: [{ agent: "writer", task: "write", runner, machine }], resultPath: path.join(root, "result.json"), cwd: root, asyncDir, sessionId: "session-placed", artifactConfig: { enabled: false }, share: false, placeholder: "{previous}" }, createFakeChildSessions(() => root).factory);
+		await runSubagent({ id: "placed", steps: [{ agent: "writer", task: "write", runner, machine }], resultPath: path.join(root, "result.json"), cwd: root, asyncDir, sessionId: "session-placed", artifactConfig: { enabled: false }, placeholder: "{previous}" }, createFakeChildSessions(() => root).factory);
 		const status = JSON.parse(fs.readFileSync(path.join(asyncDir, "status.json"), "utf-8"));
 		assert.equal(status.steps[0].status, "stopped");
 		assert.deepEqual(status.steps[0].runner.safetySource, { measured: false });

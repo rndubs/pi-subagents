@@ -483,7 +483,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			availableModels: [{ provider: "mock", id: "test-model", fullId: "mock/test-model" }],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-result-thinking" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});
@@ -507,7 +506,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-usage-artifact" },
 			artifactConfig: { enabled: true, includeInput: false, includeOutput: true, includeJsonl: false, includeMetadata: true, cleanupDays: 7 },
 			artifactsDir,
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});
@@ -531,7 +529,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: path.join(tempDir, "parent.jsonl"), parentSessionId: "parent-session-id", parentSessionFile: path.join(tempDir, "parent.jsonl") },
 			artifactConfig: { enabled: true, includeInput: false, includeOutput: true, includeJsonl: false, includeMetadata: true, cleanupDays: 7 },
 			artifactsDir: path.join(tempDir, ".pi", "subagents", "artifacts"),
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});
@@ -552,7 +549,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-initial-status" },
 			availableModels: [{ provider: "mock", id: "test-model", fullId: "mock/test-model", contextWindow: 128_000 }],
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -619,7 +615,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				agentConfig: discovered,
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 				acceptance: false,
@@ -648,7 +643,7 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				agent: agent.name, task: "Use MCP", agentConfig: agent,
 				ctx: { pi: host, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2, acceptance: false,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2, acceptance: false,
 			});
 			assert.equal((await readAsyncPayload(id)).success, true);
 			const callFile = fs.readdirSync(mockPi.dir).filter((name) => name.startsWith("call-") && name.endsWith(".json")).sort().at(-1)!;
@@ -753,7 +748,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			recoveryAgentConfig,
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			acceptance: false,
@@ -802,7 +796,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			availableModels: [{ provider: "mock", id: "test-model", fullId: "mock/test-model" }],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 		});
 		assert.equal(launch.isError, true);
 		assert.match(launch.content[0]?.text ?? "", /max.*xhigh.*worker/);
@@ -818,7 +811,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			acceptance: false,
@@ -841,7 +833,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			agentConfig,
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 		});
 		assert.equal(rejected.isError, true);
 		assert.match(rejected.content[0]?.text ?? "", /does not support: fast mode/);
@@ -854,7 +845,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			fast: false,
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 		});
 
 		assert.equal(launch.isError, undefined, launch.content[0]?.text ?? "launch failed");
@@ -875,7 +865,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			} as never),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			activeAsyncCapacity: {
 				owner: {},
 				markStarted: (runnerProcessInstanceId: string) => { startedRunners.push(runnerProcessInstanceId); },
@@ -920,7 +909,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			} as never),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			activeAsyncCapacity: {
 				owner: {},
 				markStarted() {},
@@ -968,7 +956,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			} as never),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: parentSessionId },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			activeAsyncCapacity,
 		});
 
@@ -994,7 +981,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			agents: [agent],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			acceptance: false,
 		});
 		assert.equal(rejected.isError, true);
@@ -1008,7 +994,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			fast: false,
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			acceptance: false,
 		});
 
@@ -1035,7 +1020,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			agents: [makeAgent("first"), makeAgent("second")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1120,7 +1104,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-revived-from" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionFile,
 			revivalLease: { sessionFile, runId: id, sourceRunId: "source-run", parentSessionId: "session-revived-from" },
 			maxSubagentDepth: 2,
@@ -1404,7 +1387,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: true, includeInput: true, includeOutput: true, includeJsonl: false, includeTranscript: true, includeMetadata: true, cleanupDays: 7 },
 			artifactsDir: path.join(tempDir, ".pi/subagents", "artifacts"),
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});
@@ -1441,7 +1423,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: true, includeInput: true, includeOutput: true, includeJsonl: false, includeMetadata: true, cleanupDays: 7 },
 			artifactsDir: path.join(tempDir, ".pi/subagents", "artifacts"),
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});
@@ -1468,7 +1449,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: true, includeInput: true, includeOutput: true, includeJsonl: false, includeMetadata: true, cleanupDays: 7 },
 			artifactsDir,
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});
@@ -1499,7 +1479,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: true, includeInput: true, includeOutput: true, includeJsonl: false, includeMetadata: true, cleanupDays: 7 },
 			artifactsDir,
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});

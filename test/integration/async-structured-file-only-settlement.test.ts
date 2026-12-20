@@ -41,7 +41,6 @@ interface FixtureLaunchParams {
 	acceptance: unknown;
 	ctx: { pi: { events: { emit(): void } }; cwd: string; currentSessionId: string };
 	artifactConfig: { enabled: boolean; includeInput: boolean; includeOutput: boolean; includeJsonl: boolean; includeMetadata: boolean; cleanupDays: number };
-	shareEnabled: boolean;
 	sessionRoot: string;
 	maxSubagentDepth: number;
 	structuredOutputSchema?: JsonSchemaObject;
@@ -61,7 +60,6 @@ function launchReviewerSingle(id: string, outputPath: string, options: {
 		acceptance: options.acceptance ?? false,
 		ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: `session-${id}` },
 		artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-		shareEnabled: false,
 		sessionRoot: path.join(tempDir, "sessions"),
 		maxSubagentDepth: 2,
 	};

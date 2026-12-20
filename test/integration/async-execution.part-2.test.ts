@@ -39,7 +39,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -71,7 +70,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 			});
@@ -105,7 +103,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 			});
@@ -173,7 +170,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -227,7 +223,6 @@ syncBuiltinESMExports();
 				agents: [makeAgent("first"), makeAgent("second")],
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 			});
 		} finally {
@@ -284,7 +279,6 @@ syncBuiltinESMExports();
 					ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-completion-diagnostics" },
 					artifactConfig: { enabled: true, includeInput: false, includeOutput: true, includeJsonl: true, includeMetadata: true, cleanupDays: 7 },
 					artifactsDir: path.join(tempDir, "artifacts", id),
-					shareEnabled: false,
 					maxSubagentDepth: 2,
 				});
 				assert.ok(!launch.isError, JSON.stringify(launch));
@@ -340,7 +334,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-inbox-steer" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 		await waitForMockPiCall(mockPi, 0, 10_000);
@@ -390,7 +383,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-steer-unconsumed-queued" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 		await waitForMockPiCall(mockPi, 0, 10_000);
@@ -452,7 +444,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-steer-consumed" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 		await waitForMockPiCall(mockPi, 0, 10_000);
@@ -519,7 +510,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -566,7 +556,6 @@ syncBuiltinESMExports();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 1_500,
 			});
@@ -611,7 +600,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -645,7 +633,6 @@ syncBuiltinESMExports();
 					includeMetadata: true,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 			});
 
@@ -713,7 +700,6 @@ syncBuiltinESMExports();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 8_000, // run-level budget is longer; the per-tool timer must fire first
 			});
@@ -743,7 +729,6 @@ syncBuiltinESMExports();
 				agents: [makeAgent("one")],
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 5_000,
 			});
@@ -783,7 +768,6 @@ syncBuiltinESMExports();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 8_000,
 			});
@@ -819,7 +803,6 @@ syncBuiltinESMExports();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 300,
 			});
@@ -857,7 +840,6 @@ syncBuiltinESMExports();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 8_000,
 			});
@@ -902,7 +884,6 @@ syncBuiltinESMExports();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 8_000,
 			});
@@ -927,7 +908,6 @@ syncBuiltinESMExports();
 				agents: [makeAgent("one")],
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 1_000,
 			});
@@ -956,7 +936,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("one"), makeAgent("two")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			timeoutMs: 1_000,
 		});
@@ -984,7 +963,6 @@ syncBuiltinESMExports();
 				agents: [makeAgent("one"), makeAgent("two")],
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 				timeoutMs: 3_000,
 			});
@@ -1021,7 +999,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1050,7 +1027,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			timeoutMs,
 		});
@@ -1089,7 +1065,6 @@ syncBuiltinESMExports();
 				cleanupDays: 7,
 			},
 			artifactsDir: path.join(tempDir, ".pi/subagents", "artifacts"),
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			timeoutMs,
 			acceptance: {
@@ -1126,7 +1101,6 @@ syncBuiltinESMExports();
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: true, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: true, cleanupDays: 7 },
 			artifactsDir: path.join(tempDir, ".pi/subagents", "artifacts"),
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: {
 				level: "verified",
@@ -1161,7 +1135,6 @@ syncBuiltinESMExports();
 				currentSessionId: "session-1",
 			},
 			artifactConfig,
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		};
 		const startedEvent = (id: string): { task?: string; goal?: string; description?: string } => {
@@ -1260,7 +1233,7 @@ syncBuiltinESMExports();
 			agent: agent.name, task: "Inspect using fixture search", agentConfig: agent,
 			ctx: { pi: host, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2, acceptance: false,
+			sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2, acceptance: false,
 		});
 		const payload = await readAsyncPayload(id);
 		assert.equal(payload.success, true);
@@ -1278,7 +1251,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("extension-worker", { tools: ["read", "fixture_search"] })],
 			ctx: { pi: { events: { emit() {} }, getAllTools: () => [{ name: "read", sourceInfo: { source: "extension" } }, { name: "bash", sourceInfo: { source: "builtin" } }] }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1300,7 +1272,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker", { tools: ["read", "fixture_search"] }),
 			ctx: { pi: { events: { emit() {} }, getAllTools: () => [{ name: "read", sourceInfo: { source: "builtin" } }] }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			acceptance: false,
@@ -1330,7 +1301,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("probe", { tools: ["read", "grep"] }),
 			ctx: { pi: { events: { emit() {} }, getAllTools: () => [{ name: "read", sourceInfo: { source: "builtin" } }, { name: "grep", sourceInfo: { source: "builtin" } }] }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			acceptance: false,
@@ -1373,7 +1343,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("explorer", { acceptanceRole: "read-only" })],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-role-task-patch" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 		const patchPayload = await readAsyncPayload(patchId);
@@ -1386,7 +1355,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("implementer", { acceptanceRole: "writer" })],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-role-task-review" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 		const reviewPayload = await readAsyncPayload(reviewId);
@@ -1411,7 +1379,6 @@ syncBuiltinESMExports();
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-chain-output" },
 			artifactConfig: { enabled: true, includeInput: false, includeOutput: true, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
 			artifactsDir: path.join(tempDir, ".pi/subagents", "artifacts"),
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1451,7 +1418,6 @@ syncBuiltinESMExports();
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-parallel-saved-cap" },
 			artifactConfig: { enabled: true, includeInput: false, includeOutput: true, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
 			artifactsDir: path.join(tempDir, ".pi/subagents", "artifacts"),
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1500,7 +1466,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-acceptance" },
 			artifactConfig,
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: { level: "checked", criteria: ["Patch bug"], review: { agent: "reviewer", required: true } },
 		});
@@ -1524,7 +1489,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-preserved-index" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: { level: "checked", preserveStagedIndex: true },
 		});
@@ -1546,7 +1510,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("consumer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-malformed" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1579,7 +1542,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("consumer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-structured" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1628,7 +1590,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("scout-a"), makeAgent("scout-b"), makeAgent("synthesizer"), makeAgent("review-a"), makeAgent("review-b")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-parallel-funnel-fanout" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1684,7 +1645,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer"), makeAgent("consumer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-placeholder" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1736,7 +1696,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer"), makeAgent("consumer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-budget" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1777,7 +1736,6 @@ syncBuiltinESMExports();
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic" },
 			artifactConfig: { enabled: true, includeInput: false, includeOutput: true, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
 			artifactsDir: path.join(tempDir, ".pi/subagents", "artifacts"),
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1835,7 +1793,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reader")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-tools" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1863,7 +1820,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-budget" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1894,7 +1850,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-explicit-output" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -1926,7 +1881,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), reviewer],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-external-runner" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});
@@ -1969,7 +1923,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer", { model: "anthropic/claude-sonnet-4-5:high", thinking: "high" })],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionFilesByFlatIndex: [undefined, sessionA, sessionB],
 			thinkingOverridesByFlatIndex: [undefined, "off", "off"],
 			maxSubagentDepth: 2,
@@ -2023,7 +1976,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("explorer", { acceptanceRole: "read-only" })],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-role" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2068,7 +2020,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("explorer", { acceptanceRole: "read-only" })],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-role-item" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2102,7 +2053,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-acceptance-timeout" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			timeoutMs: 1_000,
 		});
@@ -2143,7 +2093,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer"), makeAgent("consumer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-targets" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			controlIntercomTarget: "subagent-orchestrator-test",
 			childIntercomTarget: (agent: string, index: number) => `subagent-${agent}-${id}-${index + 1}`,
@@ -2173,7 +2122,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-fail" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2206,7 +2154,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("producer"), makeAgent("reviewer")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-dynamic-collect-fail" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2301,7 +2248,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2345,7 +2291,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2393,7 +2338,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2429,7 +2373,6 @@ syncBuiltinESMExports();
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			availableModels: [{ provider: "openai", id: "gpt-5-mini", fullId: "openai/gpt-5-mini" }],
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2463,7 +2406,6 @@ syncBuiltinESMExports();
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			availableModels: [{ provider: "openai", id: "gpt-5-mini", fullId: "openai/gpt-5-mini" }],
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 

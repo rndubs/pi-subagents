@@ -129,7 +129,7 @@ it("forwards Fast tiers via the native adapters on foreground and detached launc
 					const launch = await executeAsyncSingle(tag.toLowerCase(), {
 						agent: agent.name, agentConfig: agent, task, ...fast, acceptance: false,
 						ctx: { pi: { events: { emit() {} } }, cwd, currentSessionId: "fast-wire" },
-						artifactConfig: { ...DEFAULT_ARTIFACT_CONFIG, enabled: false }, shareEnabled: false,
+						artifactConfig: { ...DEFAULT_ARTIFACT_CONFIG, enabled: false },
 						sessionRoot: path.join(cwd, "sessions"), availableModels: [{ provider, id, fullId: entry.model }],
 					});
 					assert.ok(launch.details.asyncDir && !launch.isError, JSON.stringify(launch));

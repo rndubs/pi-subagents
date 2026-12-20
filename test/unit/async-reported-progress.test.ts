@@ -36,7 +36,7 @@ describe("async reported progress", () => {
 			id: "progress-isolation",
 			steps: [{ parallel: [{ agent: "worker", task: "first task" }, { agent: "worker", task: "second task" }] }],
 			resultPath: path.join(root, "result.json"), cwd: root, asyncDir, sessionId: "progress-test",
-			artifactConfig: { enabled: false }, share: false, placeholder: "{previous}",
+			artifactConfig: { enabled: false }, placeholder: "{previous}",
 		};
 		try {
 			await runSubagent(config, fake.factory);

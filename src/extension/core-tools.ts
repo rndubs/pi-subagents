@@ -39,7 +39,7 @@ const LAUNCH = strict({
 });
 
 /** Launch fields the model passes in `subagent.options`; `chain` only replaces workflow scripts. */
-const LAUNCH_OPTION_KEYS = ["acceptance", "agentContract", "agentScope", "artifacts", "baseRef", "chatProgress", "checkpointBeforeDeadlineMs", "control", "extensionBindings", "fast", "gate", "includeProgress", "lane", "machine", "maxOutput", "mission", "missionId", "outputMode", "outputSchema", "requireLauncher", "sessionDir", "share", "skill", "toolBudget", "toolTimeoutMs", "usageBudget"];
+const LAUNCH_OPTION_KEYS = ["acceptance", "agentContract", "agentScope", "artifacts", "baseRef", "chatProgress", "checkpointBeforeDeadlineMs", "control", "extensionBindings", "fast", "gate", "includeProgress", "lane", "machine", "maxOutput", "mission", "missionId", "outputMode", "outputSchema", "requireLauncher", "sessionDir", "skill", "toolBudget", "toolTimeoutMs", "usageBudget"];
 // `tasks` runs as the named workflow "parallel", which takes these two.
 const TASKS_OPTION_KEYS = ["globalConcurrencyLimit", "reuseFrom"];
 // A workflow's own deadline, its report file and the defaults its children start with.

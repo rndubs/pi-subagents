@@ -77,7 +77,6 @@ function writeRetainedRun(root: string, index: number, options: WriteRunOptions 
 			inheritSkills: false,
 			outputMode: "inline",
 			maxSubagentDepth: 2,
-			share: false,
 		}), "utf-8");
 	}
 }

@@ -492,7 +492,7 @@ describe("nested control routing", () => {
 			fs.mkdirSync(path.join(root, "worktree"));
 			writeFileCreatingDir(recoveryDescriptorPath(nestedRunScope("root-control").asyncDirRoot, runId), JSON.stringify({
 				version: 1, runFanoutBudget: createRunFanoutBudget(runId, 64), sourceRunId: runId, agent: "worker", sessionFile, cwd: root,
-				systemPromptMode: "replace", inheritGlobalContext: false, inheritProjectContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2, share: false,
+				systemPromptMode: "replace", inheritGlobalContext: false, inheritProjectContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2,
 				managedWorktree: { provider: "native", cwd: path.join(root, "worktree") },
 			}));
 			const route = createNestedRun(runId, "complete", { sessionFile, asyncDir });
@@ -523,7 +523,6 @@ describe("nested control routing", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 				extensionBindings: { "shepherd.dispatch/1": { role: "coder" } },
 			};
 			const rootRunId = `binding-root-${path.basename(root)}`;

@@ -182,7 +182,7 @@ describe("pane-native Herdr placement public contracts", { skip: process.platfor
 				agent: "worker", task: "Continue", agentConfig: makeAgent("worker", { machine: "workmac" }),
 				ctx: { pi: { events: { emit() {} } }, cwd: root, currentSessionId: "placed-revival" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1,
+				sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1,
 				sessionFile,
 				revivalLease: { sessionFile, runId, sourceRunId: "placed-source" },
 			});

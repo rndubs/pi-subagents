@@ -88,7 +88,7 @@ async function captureBackground(t: TestContext, tmp: string, afterImport?: () =
 			agent: "worker", task: "Check discovery", agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tmp, currentSessionId: "host-dependency" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: path.join(tmp, "sessions"), maxSubagentDepth: 1, acceptance: false,
+			sessionRoot: path.join(tmp, "sessions"), maxSubagentDepth: 1, acceptance: false,
 		});
 		return { result, calls: [...spawn.mock.calls] };
 	} finally {

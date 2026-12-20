@@ -45,7 +45,7 @@ test("a locked coalesced status write is retried without ending the runner", { t
 		await runSubagent({
 			id: "status-lock", steps: [{ agent: "worker", task: "write a status update" }],
 			resultPath, cwd: root, asyncDir, artifactConfig: { enabled: false },
-			share: false, placeholder: "{previous}", sessionId: "status-lock-test", timeoutMs: 10_000,
+			placeholder: "{previous}", sessionId: "status-lock-test", timeoutMs: 10_000,
 			controlConfig: { ...DEFAULT_CONTROL_CONFIG, enabled: false },
 		}, factory);
 		assert.ok(fs.existsSync(releasePath), "the deferred snapshot should land before the child continues");

@@ -32,7 +32,6 @@ function baseConfig(root: string, id: string, steps: SubagentRunConfig["steps"])
 		asyncDir,
 		sessionId: `session-${id}`,
 		artifactConfig: { enabled: false },
-		share: false,
 		placeholder: "{previous}",
 	};
 }

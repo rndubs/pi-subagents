@@ -40,7 +40,7 @@ for (const [entry, missingBootstrap] of [
 				agent: "worker", task: "Inspect files", agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: root, currentSessionId: "binary-spawn" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1, acceptance: false,
+				sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1, acceptance: false,
 			});
 			assert.equal(result.isError, true);
 			if (missingBootstrap) {
@@ -65,7 +65,7 @@ for (const [entry, missingBootstrap] of [
 					agent: "worker", task: "Inspect files", agentConfig: makeAgent("worker"),
 					ctx: { pi: { events: { emit() {} } }, cwd: root },
 					artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-					shareEnabled: false, sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1, acceptance: false,
+					sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1, acceptance: false,
 				});
 				assert.match(withoutParent.content[0]!.text, /captured binary spawn/);
 				assert.equal(spawn.mock.callCount(), 2);
@@ -77,7 +77,7 @@ for (const [entry, missingBootstrap] of [
 					agents: [makeAgent("worker")],
 					ctx: { pi: { events: { emit() {} } }, cwd: root, currentSessionId: "status-session", parentSessionId: "attach-parent" },
 					artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-					shareEnabled: false, sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1,
+					sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1,
 				});
 				assert.match(attached.content[0]!.text, /captured binary spawn/);
 				assert.equal(spawn.mock.callCount(), 3);
@@ -96,7 +96,7 @@ for (const [entry, missingBootstrap] of [
 						get parentSessionId() { return ++parentRead === 1 ? "launch-parent-a" : "launch-parent-b"; },
 					},
 					artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-					shareEnabled: false, sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1,
+					sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1,
 				});
 				assert.equal(inconsistent.isError, true);
 				assert.match(inconsistent.content[0]!.text, /inconsistent parent session identities/);
@@ -150,7 +150,7 @@ test("pi-rust launches the binary bootstrap with a virtual SDK and no npm host",
 		agent: "worker", task: "Inspect files", agentConfig: makeAgent("worker"),
 		ctx: { pi: { events: { emit() {} } }, cwd: root, currentSessionId: "pi-rust" },
 		artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-		shareEnabled: false, sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1, acceptance: false,
+		sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1, acceptance: false,
 	};
 	assert.equal(isAsyncAvailable(), true);
 	const result = await launch("pi-rust-present", params);

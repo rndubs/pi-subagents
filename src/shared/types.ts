@@ -900,7 +900,6 @@ export interface SteeringRecoveryDescriptor {
 	maxOutput?: MaxOutputConfig;
 	capabilityCeiling?: ResolvedSubagentCapabilityCeiling;
 	launchResolvedExtensions?: LaunchResolvedChildExtensions;
-	share: boolean;
 	/** Where this run's own children are recorded: its launch's first, then those of the runs it continues. */
 	nestedChildScopes?: NestedChildScope[];
 	sessionDir?: string;
@@ -2510,8 +2509,8 @@ export interface HerdrProjectPaneSnapshot {
 	staleReason?: string;
 }
 
-export type DisplayItem = 
-	| { type: "text"; text: string } 
+export type DisplayItem =
+	| { type: "text"; text: string }
 	| { type: "tool"; name: string; args: Record<string, unknown> };
 
 export interface ErrorInfo {
@@ -2659,7 +2658,6 @@ export interface RunSyncOptions {
 	index?: number;
 	sessionDir?: string;
 	sessionFile?: string;
-	share?: boolean;
 	outputPath?: string;
 	outputClaimPath?: string;
 	outputMode?: OutputMode;

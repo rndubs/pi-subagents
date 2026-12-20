@@ -50,7 +50,7 @@ describe("nested control runner fanout", () => {
 					fs.mkdirSync(issuerDir, { recursive: true });
 					const config: SubagentRunConfig = {
 						id: issuer, steps: [{ agent: issuer, task: "hold" }], resultPath: path.join(issuerDir, "result.json"), cwd: root,
-						placeholder: "{previous}", asyncDir: issuerDir, sessionId: `session-${issuer}-${action}`, artifactConfig: { enabled: false }, share: false, nestedRoute: route,
+						placeholder: "{previous}", asyncDir: issuerDir, sessionId: `session-${issuer}-${action}`, artifactConfig: { enabled: false }, nestedRoute: route,
 					};
 					if (issuer === "A") config.nestedSelf = { parentRunId: "root", parentStepIndex: 0, depth: 1, path: [{ runId: "root", stepIndex: 0 }] };
 					if (action === "stop") requestAsyncStop(issuerDir, { source: "test" });

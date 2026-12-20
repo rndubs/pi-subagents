@@ -27,7 +27,7 @@ const OPTION_SAMPLES: Record<string, unknown> = {
 	preflight: { version: 1, lanes: [] }, reuseFrom: "run-1", chatProgress: "off", baseRef: "main", lane: { version: 1, key: "lane-a" },
 	context: "fresh", timeoutMs: 1000, checkpointBeforeDeadlineMs: 100, toolTimeoutMs: 100, toolBudget: { hard: 3 },
 	usageBudget: { tokens: { hard: 10 } }, agentScope: "user", machine: "box", artifacts: false, includeProgress: true,
-	share: false, sessionDir: "/tmp/sessions", control: { enabled: false }, outputMode: "file-only", skill: "review",
+	sessionDir: "/tmp/sessions", control: { enabled: false }, outputMode: "file-only", skill: "review",
 	fast: false, outputSchema: { type: "object" }, agentContract: { version: 1 }, acceptance: "checked", gate: "npm test", maxOutput: { bytes: 1000 },
 	requireLauncher: { name: "net", definitionDigest: "a".repeat(64) },
 };
@@ -77,14 +77,10 @@ describe("subagent tool options", () => {
 		});
 	});
 
-	it("rejects options.share when session sharing is disabled", () => {
-		const disabled = resolveDisabledFeatureSurface({ disabledFeatures: ["session-sharing"] });
-		assert.throws(() => flattenSubagentToolOptions({ agent: "worker", task: "scan", options: { share: true } }, disabled), { message: `subagent option 'options.share' is disabled by config disabledFeatures "session-sharing".` });
-		// A near miss must not name the option the setting removed, or the model would retry it.
-		assert.throws(() => flattenSubagentToolOptions({ agent: "worker", task: "scan", options: { shar: true } }, disabled), (error: Error) => {
-			assert.doesNotMatch(error.message, /\bshare\b/);
-			return true;
-		});
+	it("does not expose session upload options", () => {
+		assert.ok(!SUBAGENT_OPTION_KEYS.includes("share"));
+		assert.throws(() => flattenSubagentToolOptions({ agent: "worker", task: "scan", options: { share: true } }), /options must not have additional properties/);
+		assert.throws(() => flattenSubagentToolOptions({ agent: "worker", task: "scan", share: true }), /unknown field 'share'/);
 	});
 
 	it("leaves converting a provider's text values to Pi, whose validation turns them into each typed field's type", () => {

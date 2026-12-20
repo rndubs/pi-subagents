@@ -72,7 +72,6 @@ describe("Claude Code override launch", { skip: !available ? "pi packages not av
 			agentConfig: makeAgent("claude-code", { runner: claudeCodeRunner(claude.command) } as never),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig,
-			shareEnabled: false,
 		});
 		assert.equal(launched.isError, undefined, launched.content[0]?.text ?? "launch failed");
 		await waitForAsyncResultFile(id, 15_000);
@@ -97,7 +96,6 @@ describe("Claude Code override launch", { skip: !available ? "pi packages not av
 			resultMode: "chain",
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig,
-			shareEnabled: false,
 			acceptance: false,
 		});
 		assert.equal(launched.isError, undefined, launched.content[0]?.text ?? "launch failed");
@@ -118,7 +116,6 @@ describe("Claude Code override launch", { skip: !available ? "pi packages not av
 			agentConfig: makeAgent("claude-code", { maxThinking: "low", runner: claudeCodeRunner(claude.command) } as never),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig,
-			shareEnabled: false,
 		});
 		assert.equal(launched.isError, true);
 		assert.match(launched.content[0]?.text ?? "", /Thinking level 'max' exceeds configured maximum 'low'/);

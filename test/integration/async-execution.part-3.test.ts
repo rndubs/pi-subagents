@@ -126,7 +126,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -158,7 +157,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -188,7 +186,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 			agentConfig: makeAgent("worker", { model: "openai/gpt-5-mini" }),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -228,7 +225,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				agentConfig: makeAgent("worker", { model: "openai/gpt-5-mini" }),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 			});
 
@@ -276,7 +272,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -326,7 +321,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -362,7 +356,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			output: outputPath,
 			outputMode: "file-only",
@@ -413,7 +406,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			output: outputPath,
 			acceptance: false,
@@ -445,7 +437,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			output: "context.md",
 			outputBaseDir,
@@ -484,7 +475,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			output: outputPath,
 			maxSubagentDepth: 2,
@@ -517,7 +507,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			output: "false",
 			maxSubagentDepth: 2,
@@ -556,7 +545,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot,
 			maxSubagentDepth: 2,
 		});
@@ -596,7 +584,6 @@ describe("async execution utilities", { skip: !available ? "pi packages not avai
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot,
 			maxSubagentDepth: 2,
 		});
@@ -674,7 +661,6 @@ export default function() {
 				agents: [makeAgent("first"), makeAgent("second")],
 				ctx: { pi: { events: { emit: observer.emit } }, cwd: repo, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				maxSubagentDepth: 2,
 			}));
 			runnerStarted = !launch.isError;
@@ -733,7 +719,6 @@ export default function() {
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			agentContract: { version: 1 },
@@ -777,7 +762,6 @@ export default function() {
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			acceptance: false,
@@ -811,7 +795,6 @@ export default function() {
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			acceptance: false,
@@ -845,7 +828,6 @@ export default function() {
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			acceptance: false,
@@ -865,7 +847,7 @@ export default function() {
 				agent: "worker", task: "Return structured data", agentConfig: makeAgent("worker"),
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+				sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 				acceptance: false, structuredOutputSchema: { type: "object", required: ["ok"], properties: { ok: { type: "boolean" } } },
 			});
 			return JSON.parse(fs.readFileSync(await waitForAsyncResultFile(id, 10_000), "utf-8")) as AsyncResultPayload;
@@ -909,7 +891,7 @@ export default function() {
 			agent: "worker", task: "Return structured data", agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
+			sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2,
 			acceptance: false, structuredOutputSchema,
 		});
 
@@ -985,7 +967,6 @@ export default function() {
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 			acceptance: { level: "checked", report: "on" },
@@ -1017,7 +998,6 @@ export default function() {
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot,
 			maxSubagentDepth: 2,
 		});
@@ -1060,7 +1040,6 @@ export default function() {
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot,
 			maxSubagentDepth: 2,
 		});
@@ -1450,7 +1429,6 @@ export default function() {
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -1956,7 +1934,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker", { model: luna.fullId }),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-123" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			sessionFile,
 			modelOverride: luna.fullId,
@@ -1993,7 +1970,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-123" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			sessionFile,
 			output: report,
@@ -2053,7 +2029,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-123" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			sessionFile,
 			modelOverride: "gateway/parent-model",
@@ -2332,7 +2307,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -2371,7 +2345,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -2408,7 +2381,6 @@ syncBuiltinESMExports();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 			});
@@ -2444,7 +2416,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker", { filePath: agentFile, skills: ["local"], skillPath: ["./skills"] }),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2471,7 +2442,6 @@ syncBuiltinESMExports();
 			agents,
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 		});
 
@@ -2507,7 +2477,6 @@ syncBuiltinESMExports();
 					includeMetadata: false,
 					cleanupDays: 7,
 				},
-				shareEnabled: false,
 				sessionRoot: path.join(tempDir, "sessions"),
 				maxSubagentDepth: 2,
 			});
@@ -2555,7 +2524,6 @@ syncBuiltinESMExports();
 			agents: [makeAgent("reader"), makeAgent("editor")],
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-1" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -2606,7 +2574,6 @@ syncBuiltinESMExports();
 				includeMetadata: false,
 				cleanupDays: 7,
 			},
-			shareEnabled: false,
 			sessionRoot: path.join(tempDir, "sessions"),
 			maxSubagentDepth: 2,
 		});
@@ -2627,7 +2594,6 @@ syncBuiltinESMExports();
 			agentConfig: makeAgent("worker"),
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-123" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			sessionFile,
 			maxSubagentDepth: 2,
 		});
@@ -2724,7 +2690,6 @@ syncBuiltinESMExports();
 					}
 				} } }, cwd: tempDir, currentSessionId: sessionId },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false,
 				sessionFile,
 				revivalLease: { sessionFile, runId: id, sourceRunId: `source-${id}`, parentSessionId: sessionId },
 				activeAsyncCapacity: capacity,
@@ -2846,7 +2811,6 @@ throw new Error("injected parent-visible heavy import rejection");
 						agent: "worker", task: "Must never start", agentConfig: makeAgent("worker"),
 						ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: sessionId },
 						artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-						shareEnabled: false,
 						...(revival ? { sessionFile, revivalLease: { sessionFile, runId: id, sourceRunId: `source-${id}`, parentSessionId: sessionId } } : {}),
 						maxSubagentDepth: 2,
 					});
@@ -2908,7 +2872,6 @@ throw new Error("injected pre-run child factory rejection");
 				const common = {
 					ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: sessionId },
 					artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-					shareEnabled: false,
 					maxSubagentDepth: 2,
 				};
 				if (revival) {

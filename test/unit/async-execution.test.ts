@@ -387,7 +387,6 @@ describe("async runner execution", () => {
 			fast: true,
 			ctx: { ...ctx, pi: { events: { emit() {} } } as unknown as ExtensionAPI },
 			artifactConfig: { ...DEFAULT_ARTIFACT_CONFIG, enabled: false },
-			shareEnabled: false,
 			availableModels,
 		}), refusal);
 		assert.throws(() => buildAsyncRunnerSteps("fast-chain", {

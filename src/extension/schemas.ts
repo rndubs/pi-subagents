@@ -232,9 +232,8 @@ const SubagentParamProperties = {
 	}, { additionalProperties: false, description: "Top-level single async launch only: refuse unless the agent runs under this launcher with this definition digest (preflight agent.definitionDigest)." })),
 	artifacts: Type.Optional(Type.Boolean({ description: "Debug artifacts; default true." })),
 	includeProgress: Type.Optional(Type.Boolean({ description: "Full result progress; default false." })),
-	share: Type.Optional(Type.Boolean({ description: "Upload session to GitHub Gist; default false." })),
 	sessionDir: Type.Optional(
-		Type.String({ description: "Session log directory; default temp, independent of share." }),
+		Type.String({ description: "Session log directory; default temp." }),
 	),
 	control: Type.Optional(ControlOverrides),
 	// Workflow defaults forwarded to each runs.run/runs.all child unless overridden there.

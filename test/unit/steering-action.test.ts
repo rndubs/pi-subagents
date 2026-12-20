@@ -225,7 +225,6 @@ function recoveryDescriptor(runId: string, sessionFile?: string): SteeringRecove
 		absoluteDeadlineAt: Date.now() + 10_000,
 		initialToolBudget: { soft: 8, hard: 12, block: ["read"] },
 		maxSubagentDepth: 2,
-		share: false,
 	};
 }
 

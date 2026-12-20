@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fork privacy policy
+
+- Removed session uploads entirely, including GitHub Gist creation, HTML export for sharing, the `share` launch/resume option, and share links in results. Local session logs remain available. The `session-sharing` disabled-feature setting is no longer accepted because the feature no longer exists.
+
 ### Highlights
 
 - The one large `subagent` tool and the bundled `pi-subagents` skill are replaced by nine small tools. `subagent` now only starts children; `subagent_agents`, `subagent_status`, `subagent_steer`, `subagent_resume`, `subagent_stop`, `subagent_wait`, `subagent_reply` and `subagent_workflow` do the rest. Every field is declared, so the tools work the same on every model. Rarely used features, such as schedules, missions and agent files, are tools that Pi's tool search loads when they are needed. Once a session delegates, it carries less than a third of the context it did with 0.90. If your AGENTS.md, prompts or permission rules name `subagent` or load the `pi-subagents` skill, see the **Breaking** entry under Changed.

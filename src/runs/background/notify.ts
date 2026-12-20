@@ -133,9 +133,6 @@ export interface CompletionNotification {
 	durationMs?: number;
 	cwd?: string;
 	sessionFile?: string;
-	shareUrl?: string;
-	gistUrl?: string;
-	shareError?: string;
 	taskIndex?: number;
 	totalTasks?: number;
 	sessionId?: string | null;
@@ -442,7 +439,7 @@ export function parseSubagentNotifyContent(content: string): SubagentNotifyDetai
 	}
 	let sessionIndex = -1;
 	for (let i = body.length - 1; i >= 1; i--) {
-		if (body[i - 1]?.trim() === "" && /^(Session|Session file|Session share error):\s+/.test(body[i]!)) {
+		if (body[i - 1]?.trim() === "" && /^(Session|Session file):\s+/.test(body[i]!)) {
 			sessionIndex = i;
 			break;
 		}
@@ -832,14 +829,9 @@ export function buildCompletionDetails(result: CompletionNotification): Subagent
 	};
 	collectWatchdogFindings(agent, result.watchdog);
 	for (const child of result.results ?? []) collectWatchdogFindings(typeof child.agent === "string" ? child.agent : agent, child.watchdog);
-	const session =
-		result.shareUrl
-			? { label: "Session", value: result.shareUrl }
-			: result.shareError
-				? { label: "Session share error", value: result.shareError }
-				: result.sessionFile
-					? { label: "Session file", value: result.sessionFile }
-					: undefined;
+	const session = result.sessionFile
+		? { label: "Session file", value: result.sessionFile }
+		: undefined;
 	const rawOrigin = result.scheduleOrigin;
 	const scheduleOrigin = rawOrigin && typeof rawOrigin.id === "string"
 		? { id: rawOrigin.id, ...(typeof rawOrigin.name === "string" ? { name: rawOrigin.name } : {}) }

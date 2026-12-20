@@ -23,7 +23,6 @@ export async function verifySharedRun(
 		ctx: { pi, cwd: ctx.cwd, currentSessionId: ctx.sessionManager.getSessionId(), parentSessionId: ctx.sessionManager.getSessionId(), currentModel: ctx.model },
 		artifactConfig: DEFAULT_ARTIFACT_CONFIG,
 		artifactsDir: "/stage/shared-artifacts",
-		shareEnabled: false,
 		sessionRoot: "/stage/shared-sessions",
 		maxSubagentDepth: 2,
 		globalConcurrencyLimit: 2,

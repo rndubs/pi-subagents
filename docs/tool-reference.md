@@ -86,7 +86,6 @@ These go in `subagent`'s `options`. A key turned off by [`disabledFeatures`](con
 | `requireLauncher` | `{ name, definitionDigest }` | - | Refuse the launch unless it runs under that launcher; see [agents.md](agents.md). |
 | `reuseFrom` | string | - | Only with `tasks`, while workflow scripts are on: the id of a `tasks` run stopped by a reload or a Pi exit; its finished children are reused. See `subagent_workflow`'s `options.reuseFrom`. |
 | `sessionDir` | string | derived | Session log directory. |
-| `share` | boolean | `false` | Upload the session to a GitHub Gist; see [Session sharing](#session-sharing). |
 | `skill` | string/array/false | agent default | Skills for the child; `false` turns them off. |
 | `toolBudget` | object | none | Tool-call budget `{ soft?, hard, block? }`. At `soft` the child is told to finish; after `hard` the tools in `block` (default `read`, `grep`, `find`, `ls`; `"*"` for all) are refused. See [Budget guidance for writers](#budget-guidance-for-writers). |
 | `toolTimeoutMs` | number | five minutes for known-fast tools | Hard deadline for one tool call. Call value, then agent, then config, then `PI_SUBAGENT_TOOL_TIMEOUT_MS`. `contact_supervisor`, `intercom` and the subagent tools are exempt. |
@@ -744,18 +743,9 @@ A code-owned adapter (`adapter: claude-code-writer` and the others in [agents.md
 
 Intentionally unsupported: native Pi child options such as model override, structured output, acceptance/agent contract, tool budgets, fast mode, fork context, skills, or native Pi tools unless the runner explicitly implements them. Foreground/clarify, steer/resume/interrupt-as-pause, and nested subagents are also unsupported.
 
-## Session sharing
+## Local session logs
 
-Pass `share: true` in `options` to export a full session to HTML, upload it to a secret GitHub Gist through your `gh` credentials, and return a `https://shittycodingagent.ai/session/?<gistId>` URL.
-
-A secret Gist is unlisted, not private: anyone with the link can read it, and nothing asks before the upload, so treat `share: true` as publishing. With `context: "fork"`, the parent conversation is included. Setting `disabledFeatures: ["session-sharing"]` turns sharing off for an install.
-
-```ts
-subagent({ agent: "scout", task: "...", options: { share: true } })
-subagent_workflow({ file: "./review.js", options: { share: true } })
-```
-
-This is disabled by default. Session data may contain source code, paths, environment variables, credentials, or other sensitive output. You need `gh` installed and authenticated.
+Session logs remain local. This fork has no session upload feature or `share` option.
 
 ## Reviewed worktree cleanup
 

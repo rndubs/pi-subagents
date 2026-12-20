@@ -76,7 +76,6 @@ async function runFixture(host: Host, response: MockPiResponse, withStructuredOu
 		agentConfig: agent,
 		ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "recovered-assistant-error-session" },
 		artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-		shareEnabled: false,
 		sessionRoot: path.join(tempDir, "sessions"),
 		maxSubagentDepth: 2,
 		acceptance: false as const,

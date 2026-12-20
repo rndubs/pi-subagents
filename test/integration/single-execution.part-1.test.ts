@@ -89,7 +89,6 @@ function writeRetainedEchoRun(runId: string, options: { outputPath: string; stat
 		outputPath: options.outputPath,
 		outputMode: "inline",
 		maxSubagentDepth: 1,
-		share: false,
 	}), "utf-8");
 	return () => {
 		fs.rmSync(asyncDir, { recursive: true, force: true });

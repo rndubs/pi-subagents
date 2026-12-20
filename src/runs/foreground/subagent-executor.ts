@@ -402,7 +402,6 @@ export interface SubagentParamsLike {
 	toolBudget?: ToolBudgetConfig;
 	usageBudget?: UsageBudgetConfig;
 	clarify?: boolean;
-	share?: boolean;
 	control?: ControlConfig;
 	sessionDir?: string;
 	cwd?: string;
@@ -520,7 +519,6 @@ interface ExecutionContextData {
 	/** Discovered agent definitions before per-run bridge injection. */
 	recoveryAgents: AgentConfig[];
 	runId: string;
-	shareEnabled: boolean;
 	sessionRoot: string;
 	sessionDirForIndex: (idx?: number) => string;
 	sessionFileForIndex: (idx?: number) => string | undefined;
@@ -2023,7 +2021,6 @@ async function resumeExternalJobFollowUp(input: {
 		cwd: input.effectiveCwd,
 		artifactsDir,
 		artifactConfig,
-		shareEnabled: false,
 		...(input.parentSessionFile ? { sessionRoot: input.deps.getSubagentSessionRoot(input.parentSessionFile) } : {}),
 		maxSubagentDepth: resolveCurrentMaxSubagentDepth(input.deps.config.maxSubagentDepth, input.deps.childRuntime),
 		worktreeSetupHook: input.deps.config.worktreeSetupHook,
@@ -2360,7 +2357,6 @@ async function resumeAsyncRun(input: {
 			maxOutput: input.params.maxOutput,
 			artifactsDir: getArtifactsDir(parentSessionFile, effectiveCwd, artifactConfig.dir),
 			artifactConfig,
-			shareEnabled: input.params.share === true,
 			sessionRoot: input.deps.getSubagentSessionRoot(parentSessionFile),
 			chainSkills: normalized === false ? [] : (normalized ?? []),
 			agentContract: input.params.agentContract,
@@ -2434,12 +2430,6 @@ async function resumeAsyncRun(input: {
 	// Refuse before capacity moves so the retained run stays resumable once the config is fixed.
 	if (agentConfig.launcher !== undefined && !lookupRunnerLauncher(input.deps.config.runnerLaunchers, agentConfig.launcher)) {
 		return { content: [{ type: "text", text: `Cannot resume: run '${target.runId}' uses launcher '${agentConfig.launcher}', which is no longer defined in runnerLaunchers in the user subagent config.` }], isError: true, details: { mode: "management", results: [] } };
-	}
-	// A resume restores the launch's saved options, so the request-only disabled-feature check cannot see a
-	// saved `share: true`. Refuse here, before capacity moves, instead of uploading the continued session later.
-	const restoredShareDisabledBy = resolveDisabledFeatureSurface(input.deps.config).params.get("share");
-	if (recoveryDescriptor?.share === true && restoredShareDisabledBy !== undefined) {
-		return { content: [{ type: "text", text: `Cannot resume: run '${target.runId}' was launched with share enabled, which config ${restoredShareDisabledBy} now disables. Re-enable session sharing to resume it.` }], isError: true, details: { mode: "management", results: [] } };
 	}
 	const agentTimeoutMs = input.params.timeoutMs === undefined && input.params.maxRuntimeMs === undefined ? recoveryAgentConfig.defaultTimeoutMs : undefined;
 	const resumeTimeout = input.absoluteDeadlineAt !== undefined ? {} : resolveSingleAgentLaunchTimeout(agentTimeoutMs === undefined ? input.params : { ...input.params, timeoutMs: agentTimeoutMs }, true, resolveConfigDefaultTimeoutMs(input.deps.config.timeoutMs), input.ctx.hasUI === true);
@@ -2566,7 +2556,6 @@ async function resumeAsyncRun(input: {
 		maxOutput: input.params.maxOutput ?? recoveryDescriptor?.maxOutput,
 		artifactsDir,
 		artifactConfig,
-		shareEnabled: input.params.share ?? recoveryDescriptor?.share ?? false,
 		sessionRoot: input.deps.getSubagentSessionRoot(parentSessionFile ?? revivalSessionFile),
 		...(recoveryDescriptor?.sessionDir ? { sessionDir: recoveryDescriptor.sessionDir } : {}),
 		sessionFile: revivalSessionFile,
@@ -3809,7 +3798,6 @@ async function runAsyncPath(data: ExecutionContextData, deps: ExecutorDeps): Pro
 		effectiveCwd,
 		agents,
 		ctx,
-		shareEnabled,
 		sessionRoot,
 		sessionFileForTask,
 		thinkingOverrideForTask,
@@ -3919,7 +3907,6 @@ async function runAsyncPath(data: ExecutionContextData, deps: ExecutorDeps): Pro
 			maxOutput: params.maxOutput,
 			artifactsDir: artifactConfig.enabled ? artifactsDir : undefined,
 			artifactConfig,
-			shareEnabled,
 			activeAsyncCapacity: data.activeAsyncCapacity,
 			sessionRoot,
 			sessionFile: sessionFileForTask(params.agent!, 0, modelOverride, modelOverrideFromParent, modelOrigin),
@@ -4392,7 +4379,6 @@ async function runSinglePath(data: ExecutionContextData, deps: ExecutorDeps): Pr
 		sessionDirForIndex,
 		sessionFileForTask,
 		thinkingOverrideForTask,
-		shareEnabled,
 		artifactConfig,
 		artifactsDir,
 		onUpdate,
@@ -4688,7 +4674,6 @@ async function runSinglePath(data: ExecutionContextData, deps: ExecutorDeps): Pr
 			runId,
 			sessionDir: sessionDirForIndex(0),
 			sessionFile: childSessionFile,
-			share: shareEnabled,
 			artifactsDir: artifactConfig.enabled ? artifactsDir : undefined,
 			artifactConfig,
 			maxOutput: params.maxOutput,
@@ -8077,7 +8062,6 @@ export function createSubagentExecutor(deps: ExecutorDeps): {
 		const agents = applyScopedIntercomBridgeToAgents(discoveredAgents, intercomBridge, contextPolicy);
 		const inheritedNestedRouteValue = inheritedNestedRoute(deps);
 		const nestedParentAddress = inheritedNestedRouteValue ? inheritedNestedParentAddress(deps) : undefined;
-		const shareEnabled = effectiveParams.share === true;
 		const hasChain = (effectiveParams.chain?.length ?? 0) > 0;
 		const hasTasks = (effectiveParams.tasks?.length ?? 0) > 0;
 		const hasSingle = !hasChain && !hasTasks && Boolean(effectiveParams.agent);
@@ -8389,7 +8373,6 @@ export function createSubagentExecutor(deps: ExecutorDeps): {
 			unknownAgentDiagnosticContext,
 			recoveryAgents: discoveredAgents,
 			runId,
-			shareEnabled,
 			sessionRoot,
 			sessionDirForIndex,
 			sessionFileForIndex: childSessionFileForIndex,

@@ -66,7 +66,7 @@ test("executor doctor/status remain available when the selected SDK root is brok
 			agent: "worker", task: "Check discovery", agentConfig: makeAgent("worker"),
 			ctx: { pi, cwd, currentSessionId: "session-123" },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false, sessionRoot: cwd, maxSubagentDepth: 1, acceptance: false,
+			sessionRoot: cwd, maxSubagentDepth: 1, acceptance: false,
 		});
 		assert.equal(launch.isError, true);
 		assert.match(launch.content[0].text, /ENOENT/);

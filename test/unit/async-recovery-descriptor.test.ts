@@ -38,7 +38,7 @@ describe("async recovery descriptor", () => {
 				agent: "external", task: "Review", agentConfig: makeAgent("external", { runner: { type: "external-cli", command: process.execPath, args: ["fake.mjs"] } }),
 				ctx: { pi: { events: { emit() {} } }, cwd: root, currentSessionId: "required-all-runners" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1,
+				sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1,
 			});
 			assert.equal(result.isError, true);
 			assert.match(result.content[0]?.text ?? "", /requires child extensions \(host-policy\) for every runner/u);
@@ -64,7 +64,7 @@ describe("async recovery descriptor", () => {
 				agent: "worker", task: "Coordinate", agentConfig: makeAgent("worker", { allowedAgents: [] }),
 				ctx: { pi: { events: { emit() {} } }, cwd: root, currentSessionId: "recovery-allowed-agents" },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1, acceptance: false,
+				sessionRoot: path.join(root, "sessions"), maxSubagentDepth: 1, acceptance: false,
 			});
 			assert.equal(result.isError, true);
 			assert.equal(spawn.mock.callCount(), 1);
@@ -95,7 +95,6 @@ describe("async recovery descriptor", () => {
 				outputMode: "inline",
 				context: "fork",
 				maxSubagentDepth: 2,
-				share: false,
 			}), "utf-8");
 
 			const descriptor = readAsyncRecoveryDescriptor(path.join(root, "runs"), "run");
@@ -123,7 +122,6 @@ describe("async recovery descriptor", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 			}), "utf-8");
 			assert.equal(readAsyncRecoveryDescriptor(path.join(root, "runs"), "run")?.baseRef, "@/foo");
 		} finally {
@@ -135,7 +133,7 @@ describe("async recovery descriptor", () => {
 		const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi-async-recovery-launcher-"));
 		const write = (launcher: unknown) => writeFileCreatingDir(recoveryDescriptorPath(path.join(root, "runs"), "run"), JSON.stringify({
 			version: 1, launcher, runFanoutBudget: runFanoutBudget("run-launcher"), sourceRunId: "run-launcher", agent: "worker", cwd: root,
-			systemPromptMode: "replace", inheritGlobalContext: false, inheritProjectContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2, share: false,
+			systemPromptMode: "replace", inheritGlobalContext: false, inheritProjectContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2,
 		}), "utf-8");
 		try {
 			const agent = makeAgent("worker", { launcher: "agent-wrap" });
@@ -158,7 +156,7 @@ describe("async recovery descriptor", () => {
 		const root = fs.mkdtempSync(path.join(os.tmpdir(), "pi-async-recovery-required-launcher-"));
 		const write = (requiredLauncher: unknown) => writeFileCreatingDir(recoveryDescriptorPath(path.join(root, "runs"), "run"), JSON.stringify({
 			version: 1, launcher: "net", requiredLauncher, runFanoutBudget: runFanoutBudget("run-required"), sourceRunId: "run-required", agent: "worker", cwd: root,
-			systemPromptMode: "replace", inheritGlobalContext: false, inheritProjectContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2, share: false,
+			systemPromptMode: "replace", inheritGlobalContext: false, inheritProjectContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2,
 		}), "utf-8");
 		try {
 			const requiredLauncher = { name: "net", definitionDigest: "a".repeat(64) };
@@ -190,7 +188,6 @@ describe("async recovery descriptor", () => {
 					inheritSkills: false,
 					outputMode: "inline",
 					maxSubagentDepth: 2,
-					share: false,
 				}), "utf-8");
 				assert.throws(() => readAsyncRecoveryDescriptor(path.join(root, "runs"), "run"), /baseRef must be a valid Git ref/);
 			}
@@ -213,7 +210,6 @@ describe("async recovery descriptor", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 			}), "utf-8");
 
 			const descriptor = readAsyncRecoveryDescriptor(path.join(root, "runs"), "run");
@@ -240,7 +236,6 @@ describe("async recovery descriptor", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 			}), "utf-8");
 
 			const descriptor = readAsyncRecoveryDescriptor(path.join(root, "runs"), "run");
@@ -268,7 +263,6 @@ describe("async recovery descriptor", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 			}), "utf-8");
 
 			const descriptor = readAsyncRecoveryDescriptor(path.join(root, "runs"), "run");
@@ -295,7 +289,6 @@ describe("async recovery descriptor", () => {
 				outputMode: "inline",
 				context: "profile",
 				maxSubagentDepth: 2,
-				share: false,
 			}), "utf-8");
 
 			assert.throws(
@@ -322,7 +315,6 @@ describe("async recovery descriptor", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 			} as const;
 
 			writeFileCreatingDir(recoveryDescriptorPath(path.join(root, "runs"), "run"), JSON.stringify({ ...base, fast: true }), "utf-8");
@@ -354,7 +346,6 @@ describe("async recovery descriptor", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 			}), "utf-8");
 			assert.throws(() => readAsyncRecoveryDescriptor(path.join(root, "runs"), "run"), /fast must be a boolean/);
 		} finally {
@@ -378,7 +369,6 @@ describe("async recovery descriptor", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 			}), "utf-8");
 
 			assert.throws(

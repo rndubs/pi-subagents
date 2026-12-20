@@ -239,7 +239,7 @@ describe("async resume lookup", () => {
 			});
 			const descriptor = (managedWorktree?: unknown) => writeJson(recoveryDescriptorPath(path.dirname(asyncDir), path.basename(asyncDir)), {
 				version: 1, runFanoutBudget: createRunFanoutBudget("run-forged-handoff", 64), sourceRunId: "run-forged-handoff", agent: "worker", sessionFile, cwd: root,
-				systemPromptMode: "replace", inheritProjectContext: false, inheritGlobalContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2, share: false,
+				systemPromptMode: "replace", inheritProjectContext: false, inheritGlobalContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2,
 				...(managedWorktree ? { managedWorktree } : {}),
 			});
 			const resume = () => resolveAsyncResumeTarget({ id: "run-forged-handoff" }, { asyncDirRoot: asyncRoot, resultsDir: path.join(root, "results") });
@@ -291,7 +291,7 @@ describe("async resume lookup", () => {
 			writeJson(path.join(fakeDir, "status.json"), { runId: "fake-run", mode: "single", state: "complete", startedAt: 100, endedAt: 200, lastUpdate: 200, cwd: root, steps: [{ agent: "worker", status: "complete", sessionFile }] });
 			writeJson(recoveryDescriptorPath(path.join(ownDir, "fake-runs"), "fake-run"), {
 				version: 1, runFanoutBudget: createRunFanoutBudget("fake-run", 64), sourceRunId: "fake-run", agent: "worker", sessionFile, cwd: root, launcher: null,
-				systemPromptMode: "replace", inheritProjectContext: false, inheritGlobalContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2, share: false,
+				systemPromptMode: "replace", inheritProjectContext: false, inheritGlobalContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2,
 			});
 			const target = resolveAsyncResumeTarget({ dir: fakeDir }, { asyncDirRoot: asyncRoot, resultsDir: path.join(root, "results") });
 			assert.equal(target.recoveryDescriptor, undefined);
@@ -544,7 +544,7 @@ describe("async resume lookup", () => {
 			});
 			const descriptor = {
 				version: 1, runFanoutBudget: createRunFanoutBudget("run-descriptor", 64), sourceRunId: "run-descriptor", agent: "worker", sessionFile, cwd: root, systemPromptMode: "replace",
-				inheritProjectContext: false, inheritGlobalContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2, share: false,
+				inheritProjectContext: false, inheritGlobalContext: false, inheritSkills: false, outputMode: "inline", maxSubagentDepth: 2,
 			};
 			writeJson(recoveryDescriptorPath(path.dirname(asyncDir), path.basename(asyncDir)), { ...descriptor, token: "must-not-be-accepted" });
 			assert.throws(() => resolveAsyncResumeTarget({ id: "run-descriptor" }, { asyncDirRoot: asyncRoot, resultsDir }), /unknown field 'token'/);
@@ -660,7 +660,6 @@ describe("async resume lookup", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 			};
 			writeJson(recoveryDescriptorPath(path.dirname(asyncDir), path.basename(asyncDir)), {
 				...descriptor,
@@ -715,7 +714,6 @@ describe("async resume lookup", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 				acceptance: {
 					level: "attested",
 					criteria: [{ id: "criterion-1", must: "Return evidence", evidence: ["manual-notes"], severity: "required" }],
@@ -764,7 +762,6 @@ describe("async resume lookup", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 				acceptance: {
 					level: "reviewed",
 					criteria: ["Return evidence"],
@@ -808,7 +805,6 @@ describe("async resume lookup", () => {
 				inheritSkills: false,
 				outputMode: "inline",
 				maxSubagentDepth: 2,
-				share: false,
 				acceptance: {
 					level: "attested",
 					explicit: false,

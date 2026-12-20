@@ -163,7 +163,6 @@ describe("Claude Code override dispatch", () => {
 				agentConfig: agent("claude-code"),
 				ctx: { pi: { events: { emit() {} } }, cwd: process.cwd(), currentSessionId: "session-1", ...(params.ctx as object | undefined) },
 				artifactConfig: artifactsOff,
-				shareEnabled: false,
 				...params,
 			});
 

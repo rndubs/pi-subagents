@@ -80,7 +80,6 @@ describe("requireLauncher", { skip: !available ? "pi packages not available" : u
 			requireLauncher: { name: "wrap", definitionDigest: agentDefinitionDigest({ ...agent, systemPrompt: "checked earlier" }) },
 			ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: "session-required-spawn", runnerLaunchers },
 			artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-			shareEnabled: false,
 			maxSubagentDepth: 2,
 			acceptance: false,
 		});

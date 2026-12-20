@@ -17,7 +17,7 @@ import {
 import { createEventBus } from "../support/helpers.ts";
 
 // Resume revives a retained session, so the source run is a fork with pre-created
-// parent and child session files (same pattern as session-sharing-resume).
+// parent and child session files.
 const forkCtx = (name: string) => {
 	const parentSessionFile = path.join(tempDir, `${name}-parent.jsonl`);
 	const header = JSON.stringify({ type: "session", version: 1, id: name, cwd: fs.realpathSync(tempDir) });
@@ -41,7 +41,6 @@ const launchDescendant = (id: string, runtime: Record<string, unknown>, cwd = te
 		agentConfig: makeAgent("worker"),
 		ctx: { pi: { events: { emit() {} } }, cwd, currentSessionId: "nested-resume-owner", childRuntime: runtime as unknown as ChildRuntimeConfig },
 		artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-		shareEnabled: false,
 		sessionRoot: path.join(tempDir, "sessions"),
 		sessionFile,
 		maxSubagentDepth: 4,

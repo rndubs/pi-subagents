@@ -100,7 +100,7 @@ describe("native runner result publication", { skip: !available ? "pi packages u
 				agents: [makeAgent("producer"), makeAgent("reviewer")],
 				ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: sessionId, completionOwnerId: owner },
 				artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-				shareEnabled: false, maxSubagentDepth: 2, acceptance: false,
+				maxSubagentDepth: 2, acceptance: false,
 			});
 			assert.notEqual(receipt.isError, true);
 			// Capture only the real tracker's liveness callback; execute it at explicit filesystem boundaries.
@@ -366,7 +366,7 @@ describe("native runner result publication", { skip: !available ? "pi packages u
 					agent: "worker", task: "Complete without a provider", agentConfig: makeAgent("worker"),
 					ctx: { pi: { events: { emit() {} } }, cwd: tempDir, currentSessionId: sessionId, completionOwnerId: owner },
 					artifactConfig: { enabled: false, includeInput: false, includeOutput: false, includeJsonl: false, includeMetadata: false, cleanupDays: 7 },
-					shareEnabled: false, sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2, acceptance: false,
+					sessionRoot: path.join(tempDir, "sessions"), maxSubagentDepth: 2, acceptance: false,
 				});
 				assert.notEqual(receipt.isError, true);
 				watcher.startResultWatcher();
